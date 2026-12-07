@@ -1,1 +1,36 @@
 
+name: Prepare NOVA Project
+
+on:
+workflow_dispatch:
+
+permissions:
+contents: write
+
+jobs:
+unpack:
+runs-on: ubuntu-latest
+
+steps:
+  - name: Checkout repository
+    uses: actions/checkout@v4
+
+  - name: Extract NOVA source
+    run: |
+      mkdir -p /tmp/nova
+      unzip -q NOVA_AI_FINAL_SOURCE.zip -d /tmp/nova
+      find /tmp/nova -name gradlew -type f | head -1
+
+  - name: Copy project files
+    run: |
+      ROOT=$(dirname "$(find /tmp/nova -name gradlew -type f | head -1)")
+      cp -a "$ROOT"/. .
+      rm -f NOVA_AI_FINAL_SOURCE.zip
+
+  - name: Commit extracted project
+    run: |
+      git config user.name "github-actions[bot]"
+      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      git add -A
+      git commit -m "Extract NOVA Android project" || echo "Nothing to commit"
+      git push
