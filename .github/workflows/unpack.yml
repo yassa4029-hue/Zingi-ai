@@ -1,33 +1,33 @@
 name: Prepare NOVA Project
 
 on:
-workflow_dispatch:
+  workflow_dispatch:
 
 permissions:
-contents: write
+  contents: write
 
 jobs:
-unpack:
-runs-on: ubuntu-latest
-steps:
-- name: Checkout repository
-uses: actions/checkout@v4
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  - name: Extract NOVA source
-    run: |
-      mkdir -p /tmp/nova
-      unzip -q NOVA_AI_FINAL_SOURCE.zip -d /tmp/nova
-      PROJECT_ROOT=$(dirname "$(find /tmp/nova -name gradlew -type f | head -1)")
-      if [ -z "$PROJECT_ROOT" ] || [ ! -f "$PROJECT_ROOT/gradlew" ]; then
-        echo "Could not find gradlew in the ZIP"
-        exit 1
-      fi
-      cp -a "$PROJECT_ROOT"/. .
+      - name: Extract NOVA source
+        run: |
+          mkdir -p /tmp/nova
+          unzip -q NOVA_AI_FINAL_SOURCE.zip -d /tmp/nova
+          PROJECT_ROOT=$(dirname "$(find /tmp/nova -name gradlew -type f | head -1)")
+          if [ -z "$PROJECT_ROOT" ] || [ ! -f "$PROJECT_ROOT/gradlew" ]; then
+            echo "Could not find gradlew in the ZIP"
+            exit 1
+          fi
+          cp -a "$PROJECT_ROOT"/. .
 
-  - name: Commit extracted project
-    run: |
-      git config user.name "github-actions[bot]"
-      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      git add -A
-      git commit -m "Extract NOVA Android project" || echo "Nothing to commit"
-      git push
+      - name: Commit extracted project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add -A
+          git commit -m "Extract NOVA Android project" || echo "Nothing to commit"
+          git push
