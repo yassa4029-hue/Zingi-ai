@@ -22,7 +22,7 @@ jobs:
             echo "Could not find gradlew in the ZIP"
             exit 1
           fi
-          cp -a "$PROJECT_ROOT"/. .
+          rsync -a --exclude='.github/' "$PROJECT_ROOT"/ ./
 
       - name: Commit extracted project
         run: |
