@@ -1,0 +1,33 @@
+NOVA AI - BUILD INSTRUCTIONS
+============================
+
+STATUS (honest): the APK was NOT compiled by the assistant (its sandbox had no
+internet, no Android SDK, no Gradle). The source and the GitHub Actions workflow
+are prepared, but neither has been run. If the build fails, send the first full
+error and it will be fixed.
+
+OPTION 1 - GitHub (builds the APK for you)
+1. Push this project to your repo (branch main). Workflow: .github/workflows/android.yml
+2. GitHub -> Actions -> "Android CI" -> open the latest run (wait for the green check).
+3. Scroll to "Artifacts" -> download "NOVA-debug-apk" (a zip containing NOVA-debug.apk).
+4. Unzip, copy NOVA-debug.apk to the phone, open it, allow "install unknown apps".
+Release link (optional): git tag v1.0 && git push --tags  -> APK appears under Releases.
+
+OPTION 2 - On the phone with Code On The Go
+1. Open project folder "NOVA AI" -> wait for Gradle Sync (needs internet).
+2. Run task :app:assembleDebug
+3. APK: app/build/outputs/apk/debug/app-debug.apk
+
+OPTION 3 - Android Studio / terminal (JDK 17+, Android SDK 36)
+   ./gradlew assembleDebug
+   ./gradlew test
+
+FIRST RUN
+- Open the app -> menu -> Settings -> paste your Gemini API key -> "Test connection".
+- The key is stored encrypted (Android Keystore). It is never in the source code.
+- Only Gemini is connected. ChatGPT / Claude / Grok are routing entries without providers.
+
+--- عربي مختصر ---
+الـ APK لم يُبنَ فعليًا (بيئتي بلا إنترنت أو SDK). ارفع المشروع على GitHub، افتح Actions،
+ثم Artifacts وحمّل NOVA-debug-apk. أو ابنِه من Code On The Go بالأمر :app:assembleDebug.
+بعد التثبيت: الإعدادات -> الصق مفتاح Gemini -> اختبار الاتصال.

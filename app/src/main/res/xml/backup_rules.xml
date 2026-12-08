@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+   Auto-backup rules (API 23-30 path). The Gemini key lives in SharedPreferences "nova"
+   (file nova.xml). It must never be uploaded to a cloud backup or transferred off-device.
+-->
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+    <exclude domain="sharedpref" path="nova.xml" />
+</full-backup-content>
