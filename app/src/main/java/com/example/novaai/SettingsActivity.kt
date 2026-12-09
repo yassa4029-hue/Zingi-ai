@@ -153,7 +153,7 @@ class SettingsActivity : AppCompatActivity() {
         testBtn.isEnabled = false
         result.setTextColor(color(R.color.nova_text_dim)); result.text = "جارٍ الاختبار…"
         worker.execute {
-            val msg: String
+            var msg = ""
             var good = false
             try {
                 val key = typed.ifEmpty { GeminiKeyStore.read(appCtx) }
